@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Corazón de Amor</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      overflow: hidden;
+      font-family: 'Courier New', cursive;
+      color: white;
+    }
+
+    canvas {
+      display: block;
+    }
+
+    .mensaje {
+      position: absolute;
+      bottom: 20px;
+      width: 90%;
+      left: 5%;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      font-size: 18px;
+      line-height: 1.5;
+      color: #fff;
+      box-shadow: 0 0 20px #ff69b4;
+    }
+
+    .mensaje strong {
+      display: block;
+      margin-top: 20px;
+      font-size: 26px;
+      color: #ffb6c1;
+    }
+  </style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+
+<div class="mensaje">
+  Te amaré por siempre mi niña, por más cosas difíciles que sean yo siempre estaré ahí para ti, para cuidarte, para protegerte, abrazarte, animarte, apoyarte, pero sobre todo para que sepas que siempre tendrás a alguien con quien contar y que jamás te hará falta porque yo seré esa persona que estará para ti en las buenas pero sobre todo en las malas y en las peores porque ahí es donde realmente se demuestra cuánto amor es el que te tengo 🥺. <br><br>
+  Nunca olvides que aquí tendrás a alguien al que le puedas contar tus miedos, tus sueños y todo lo que quieras. No habrá burlas ni mucho menos, sino apoyo incondicional y quien esté siempre orgulloso de la gran mujer que eres.
+  <strong>TE AMO MI PRINCESA ABIII</strong>
+  <strong>ERES MI LUZ EN LA OSCURIDAD ✨️</strong>
+</div>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  let w = canvas.width = window.innerWidth;
+  let h = canvas.height = window.innerHeight;
+
+  const particles = [];
+  const arrows = [];
+
+  class Particle {
+    constructor(angle, radius) {
+      this.baseX = w / 2 + radius * 16 * Math.pow(Math.sin(angle), 3);
+      this.baseY = h / 2 - radius * (
+        13 * Math.cos(angle) -
+        5 * Math.cos(2 * angle) -
+        2 * Math.cos(3 * angle) -
+        Math.cos(4 * angle)
+      );
+
+      this.x = this.baseX;
+      this.y = this.baseY;
+      this.color = `hsl(${Math.random() * 360}, 100%, 75%)`;
+    }
+
+    update() {
+      this.x += (this.baseX - this.x) * 0.05;
+      this.y += (this.baseY - this.y) * 0.05;
+    }
+
+    draw() {
+      ctx.fillStyle = this.color;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  class Arrow {
+    constructor() {
+      this.x = Math.random() * w;
+      this.y = Math.random() * h;
+      this.vx = (Math.random() - 0.5) * 10;
+      this.vy = (Math.random() - 0.5) * 10;
+      this.length = 40;
+    }
+
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+
+      if (this.x < 0 || this.x > w || this.y < 0 || this.y > h) {
+        this.x = Math.random() * w;
+        this.y = Math.random() * h;
+      }
+    }
+
+    draw() {
+      ctx.strokeStyle = "white";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(this.x, this.y);
+      ctx.lineTo(this.x - this.vx * 4, this.y - this.vy * 4);
+      ctx.stroke();
+    }
+  }
+
+  function createHeart() {
+    for (let i = 0; i < 1000; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = Math.random() * 10 + 1;
+      particles.push(new Particle(angle, radius));
+    }
+  }
+
+  function createArrows() {
+    for (let i = 0; i < 5; i++) {
+      arrows.push(new Arrow());
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, w, h);
+
+    // Fondo estrellado
+    for (let i = 0; i < 150; i++) {
+      ctx.fillStyle = 'white';
+      ctx.fillRect(Math.random() * w, Math.random() * h, 1, 1);
+    }
+
+    particles.forEach(p => {
+      p.update();
+      p.draw();
+    });
+
+    arrows.forEach(a => {
+      a.update();
+      a.draw();
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  createHeart();
+  createArrows();
+  animate();
+
+  window.addEventListener("resize", () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  });
+</script>
+</body>
+</html>
